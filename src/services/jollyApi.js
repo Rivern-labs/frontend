@@ -43,10 +43,10 @@ export const jollyApi = {
       // If remote call succeeded unexpectedly in demoMode, continue streaming.
     }
 
-    // Real backend flow: POST /chat/new -> WebSocket /ws/chat
-    const wsBaseUrl = APP_CONFIG.wsBaseUrl;
-    if (!wsBaseUrl) {
-      throw new Error('WebSocket base URL is not configured (VITE_WS_BASE_URL).');
+    // Real backend flow: POST /chat/new -> WebSocket /chat/ws/chat
+    const apiBaseUrl = APP_CONFIG.apiBaseUrl;
+    if (!apiBaseUrl) {
+      throw new Error('API base URL is not configured (VITE_API_BASE_URL).');
     }
 
     const sessionId = await withDemoFallback(
@@ -70,7 +70,7 @@ export const jollyApi = {
 
     await new Promise((resolve) => {
       const ws = openChatWebSocket({
-        wsBaseUrl,
+        apiBaseUrl,
         sessionId,
         token,
         onToken: (chunk) => onToken?.(chunk),

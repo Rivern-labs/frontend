@@ -4,19 +4,25 @@
  * Server sends plain text frames (token/string fragments). On error it may
  * send a text frame prefixed with "[ERROR]".
  */
+
+function toWsUrl(baseUrl) {
+    return baseUrl.replace(/^http:\/\//, 'ws://').replace(/^https:\/\//, 'wss://');
+}
+
 export function openChatWebSocket({
-    wsBaseUrl,
+    apiBaseUrl,
     sessionId,
     token,
     onToken,
     onDone,
     onError,
 }) {
-    if (!wsBaseUrl) {
-        throw new Error('WebSocket base URL is not configured.');
+    if (!apiBaseUrl) {
+        throw new Error('API base URL is not configured.');
     }
 
-    const url = new URL(`${wsBaseUrl.replace(/\/$/, '')}/ws/chat`);
+    const wsBase = toWsUrl(apiBaseUrl.replace(/\/$/, ''));
+    const url = new URL(`${wsBase}/chat/ws/chat`);
     url.searchParams.set('sessionId', sessionId);
     url.searchParams.set('token', token);
 
