@@ -1,6 +1,7 @@
 'use client';
 
 import { useState, useRef, useEffect } from 'react';
+import { flushSync } from 'react-dom';
 import SearchBar from '@/app/components/ui/SearchBar';
 import { useApp, useAuth } from '@/app/lib/store';
 import { openChatSocket, sendChatMessage } from '@/app/lib/api';
@@ -80,14 +81,18 @@ export default function ChatView() {
         }
         console.log('[Jolly AI] 💬 chat — token received', { len: text.length, text: text.slice(0, 50) });
         setIsStreaming(true);
-        setMessages((prev) => {
-          const last = prev[prev.length - 1];
-          if (last?.role === 'assistant') {
-            const updated = prev.slice();
-            updated[updated.length - 1] = { ...last, content: last.content + text };
-            return updated;
-          }
-          return [...prev, { id: crypto.randomUUID(), role: 'assistant', content: text }];
+        // Use flushSync to force React to commit each token immediately
+        // instead of batching rapid WebSocket messages into a single render
+        flushSync(() => {
+          setMessages((prev) => {
+            const last = prev[prev.length - 1];
+            if (last?.role === 'assistant') {
+              const updated = prev.slice();
+              updated[updated.length - 1] = { ...last, content: last.content + text };
+              return updated;
+            }
+            return [...prev, { id: crypto.randomUUID(), role: 'assistant', content: text }];
+          });
         });
       };
 
