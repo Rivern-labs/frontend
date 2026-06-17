@@ -237,7 +237,7 @@ export default function Sidebar() {
         </nav>
 
         {/* Customize Section */}
-        {!sidebarCollapsed && (
+        {/* {!sidebarCollapsed && (
           <div>
             <div className="px-3 mb-1 text-xs font-semibold uppercase tracking-wider text-text-quaternary">
               Customize
@@ -262,7 +262,7 @@ export default function Sidebar() {
         )}
 
         {/* Spaces */}
-        {!sidebarCollapsed && (
+        {/* {!sidebarCollapsed && (
           <div>
             <div className="px-3 mb-1 text-xs font-semibold uppercase tracking-wider text-text-quaternary">
               Spaces
@@ -285,7 +285,7 @@ export default function Sidebar() {
               <span>Workspace</span>
             </button>
           </div>
-        )}
+        )} */}
 
         {/* Threads */}
         {!sidebarCollapsed && threads.length > 0 && (
