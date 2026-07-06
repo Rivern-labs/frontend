@@ -1,0 +1,58 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  color-scheme: light;
+  /* Accent = teal (Perplexity-style). Highlight-only; body text stays ink
+     (near-black/white). Theme-adaptive RGB triplets so a single `claret`
+     token reads correctly on cream (light) and obsidian (dark). */
+  --accent: 32 128 141;     /* #20808D teal — highlight on cream */
+  --accent-hi: 23 96 107;   /* #17606B deeper teal (hover/active) */
+}
+html.dark {
+  color-scheme: dark;
+  --accent: 52 183 199;     /* #34B7C7 bright teal on obsidian */
+  --accent-hi: 90 200 212;  /* #5AC8D4 */
+}
+
+html,
+body,
+#root {
+  height: 100%;
+}
+
+body {
+  margin: 0;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  font-feature-settings: 'cv02', 'cv03', 'cv04', 'cv11';
+  letter-spacing: -0.006em;
+}
+
+/* Thin, unobtrusive scrollbars matching the minimalist aesthetic */
+* {
+  scrollbar-width: thin;
+  scrollbar-color: rgba(0, 0, 0, 0.15) transparent;
+}
+html.dark * {
+  scrollbar-color: rgba(255, 255, 255, 0.15) transparent;
+}
+*::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+*::-webkit-scrollbar-thumb {
+  background: rgba(0, 0, 0, 0.14);
+  border-radius: 999px;
+}
+html.dark *::-webkit-scrollbar-thumb {
+  background: rgba(255, 255, 255, 0.14);
+}
+*::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+textarea {
+  resize: none;
+}
